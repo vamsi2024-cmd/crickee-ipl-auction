@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: crickee-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: crickee_db
+      MYSQL_USER: crickee
+      MYSQL_PASSWORD: crickee_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - crickee_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "crickee", "-pcrickee_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  crickee_mysql_data:
